@@ -64,7 +64,7 @@
     mode: "{{ item.mode }}"
   loop:
     - path: "{{ prosody_data_directory }}"
-      mode: "0755"
+      mode: "{{ prosody_data_directory_mode }}"
     - path: "{{ prosody_log_directory }}"
       mode: "{{ prosody_log_directory_mode }}"
     - path: "{{ prosody_config_directory }}/conf.d"

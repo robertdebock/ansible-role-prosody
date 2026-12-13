@@ -17,10 +17,9 @@ _prosody_packages:
     - prosody
     - lua-socket
     - lua-sec
+  # The prosody package depends on the Lua modules (named lua54-luasocket, lua54-luasec, ...).
   Suse:
     - prosody
-    - lua-socket
-    - lua-sec
 
 prosody_packages: "{{ prosody_additional_modules + _prosody_packages[ansible_facts['os_family']] | default(_prosody_packages['default']) }}"
 
@@ -64,3 +63,10 @@ _prosody_pid_directory_mode:
   Alpine: "0770"
 
 prosody_pid_directory_mode: "{{ _prosody_pid_directory_mode[ansible_facts['os_family']] | default(_prosody_pid_directory_mode['default']) }}"
+
+# openSUSE's systemd unit has StateDirectoryMode=0750 and enforces it on every start.
+_prosody_data_directory_mode:
+  default: "0755"
+  Suse: "0750"
+
+prosody_data_directory_mode: "{{ _prosody_data_directory_mode[ansible_facts['os_family']] | default(_prosody_data_directory_mode['default']) }}"
