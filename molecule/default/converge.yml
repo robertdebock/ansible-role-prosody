@@ -8,17 +8,16 @@
     - name: Include robertdebock.prosody
       ansible.builtin.include_role:
         name: robertdebock.prosody
-    rescue:
+    always:
     - name: DEBUG status
       ansible.builtin.shell: systemctl status prosody --no-pager -l 2>&1 | tail -30;
-        echo ---; journalctl -u prosody --no-pager -n 60 2>&1; echo ---; prosodyctl
-        check config 2>&1 | head -30 2>&1 | tail -30
+        echo ---; journalctl -u prosody --no-pager -n 60 2>&1; echo ---; systemctl
+        cat prosody --no-pager | head -40; stat -c '%a %U %G %n' /var/lib/prosody
+        /var/log/prosody /etc/prosody /run/prosody; grep -n 'mode' /etc/prosody/prosody.cfg.lua
+        | head -3 2>&1 | tail -30
       register: dbg
       changed_when: false
       failed_when: false
     - name: DEBUG print
       ansible.builtin.debug:
         msg: '{{ dbg.stdout_lines }}'
-    - name: DEBUG fail
-      ansible.builtin.fail:
-        msg: role failed (debug branch)
