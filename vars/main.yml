@@ -64,9 +64,10 @@ _prosody_pid_directory_mode:
 
 prosody_pid_directory_mode: "{{ _prosody_pid_directory_mode[ansible_facts['os_family']] | default(_prosody_pid_directory_mode['default']) }}"
 
-# openSUSE's systemd unit has StateDirectoryMode=0750 and enforces it on every start.
+# The systemd units of Arch Linux and openSUSE have StateDirectoryMode=0750 and enforces it on every start.
 _prosody_data_directory_mode:
   default: "0755"
+  Archlinux: "0750"
   Suse: "0750"
 
 prosody_data_directory_mode: "{{ _prosody_data_directory_mode[ansible_facts['os_family']] | default(_prosody_data_directory_mode['default']) }}"
